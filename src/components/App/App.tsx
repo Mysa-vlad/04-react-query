@@ -19,11 +19,12 @@ const App = () => {
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
   const { data, isLoading, isError } = useQuery<FetchMoviesResponse, Error>({
-    queryKey: ['movies', searchQuery, page],
-    queryFn: () => fetchMovies(searchQuery, page),
+    queryKey: ['movies', searchQuery, page] as const,
+    queryFn: (): Promise<FetchMoviesResponse> => fetchMovies(searchQuery, page),
     enabled: Boolean(searchQuery),
     retry: 1,
     staleTime: 1000 * 60 * 5,
+    placeholderData: (previousData) => previousData,
   });
 
   useEffect(() => {
